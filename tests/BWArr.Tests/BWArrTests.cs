@@ -43,15 +43,15 @@ public class BWArrTests
         bwa.Insert(42);
         bwa.Insert(17);
 
-        Assert.True(bwa.Delete(42, out var deleted));
+        Assert.True(bwa.TryRemove(42, out var deleted));
         Assert.Equal(42, deleted);
         Assert.Equal(2, bwa.Count);
         Assert.False(bwa.Has(42));
 
-        Assert.True(bwa.Delete(17, out deleted));
+        Assert.True(bwa.TryRemove(17, out deleted));
         Assert.Equal(17, deleted);
 
-        Assert.True(bwa.Delete(23, out deleted));
+        Assert.True(bwa.TryRemove(23, out deleted));
         Assert.Equal(23, deleted);
 
         Assert.Equal(0, bwa.Count);
@@ -74,7 +74,7 @@ public class BWArrTests
 
         for (int i = 0; i < elements.Length; i++)
         {
-            Assert.True(bwa.Delete(new StabVal(23, 0), out var deleted));
+            Assert.True(bwa.TryRemove(new StabVal(23, 0), out var deleted));
             Assert.Equal(i, deleted.Seq);
         }
     }
@@ -92,7 +92,7 @@ public class BWArrTests
         Assert.True(replaced);
         Assert.Equal("Foo", old.Lbl);
 
-        Assert.True(bwa.Get(new TestStruct(42, ""), out var current));
+        Assert.True(bwa.TryGetValue(new TestStruct(42, ""), out var current));
         Assert.Equal("Bar", current.Lbl);
 
         // Insert new
@@ -115,10 +115,10 @@ public class BWArrTests
         Assert.True(bwa.Max(out var max));
         Assert.Equal(61, max);
 
-        Assert.True(bwa.DeleteMin(out var delMin));
+        Assert.True(bwa.TryRemoveMin(out var delMin));
         Assert.Equal(7, delMin);
 
-        Assert.True(bwa.DeleteMax(out var delMax));
+        Assert.True(bwa.TryRemoveMax(out var delMax));
         Assert.Equal(61, delMax);
 
         Assert.True(bwa.Min(out min));

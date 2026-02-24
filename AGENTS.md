@@ -22,6 +22,13 @@ This directory contains the C# port of the Black-White Array (BWArr) data struct
 - Go slices are replaced by C# arrays inside `Segment<T>`, and `List<Segment<T>?>` in `BWArr<T>`.
 - Sparse segments (lazy allocation) are handled by allowing nulls in `WhiteSegments` list.
 
+## API Changes (vs Go)
+
+- `Get` -> `TryGetValue`
+- `Delete` -> `TryRemove`
+- `DeleteMin` -> `TryRemoveMin`
+- `DeleteMax` -> `TryRemoveMax`
+
 ## Dependencies
 
 - .NET 10.0

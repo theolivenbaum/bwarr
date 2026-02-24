@@ -40,13 +40,13 @@ bwa.Insert(8);
 Console.WriteLine($"Length: {bwa.Count}"); // Output: Length: 5
 
 // Get an element
-if (bwa.Get(42, out var val))
+if (bwa.TryGetValue(42, out var val))
 {
     Console.WriteLine($"Found: {val}"); // Output: Found: 42
 }
 
 // Delete an element
-if (bwa.Delete(17, out var deleted))
+if (bwa.TryRemove(17, out var deleted))
 {
     Console.WriteLine($"Deleted: {deleted}"); // Output: Deleted: 17
 }

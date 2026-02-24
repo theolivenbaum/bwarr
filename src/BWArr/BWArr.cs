@@ -146,7 +146,7 @@ public partial class BWArr<T> : IEnumerable<T>
         return ind >= 0;
     }
 
-    public bool Get(T element, out T res)
+    public bool TryGetValue(T element, out T res)
     {
         res = default!;
         int segNum, index;
@@ -159,7 +159,7 @@ public partial class BWArr<T> : IEnumerable<T>
         return false;
     }
 
-    public bool Delete(T element, out T deleted)
+    public bool TryRemove(T element, out T deleted)
     {
         deleted = default!;
         int segNum, index;
@@ -172,7 +172,7 @@ public partial class BWArr<T> : IEnumerable<T>
         return true;
     }
 
-    public bool DeleteMax(out T deleted)
+    public bool TryRemoveMax(out T deleted)
     {
         deleted = default!;
         if (_total == 0)
@@ -185,7 +185,7 @@ public partial class BWArr<T> : IEnumerable<T>
         return true;
     }
 
-    public bool DeleteMin(out T deleted)
+    public bool TryRemoveMin(out T deleted)
     {
         deleted = default!;
         if (_total == 0)
