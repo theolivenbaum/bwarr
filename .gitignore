@@ -24,3 +24,10 @@ TODO.md
 CLAUDE.md
 .claude/
 /qa/rep.json
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
